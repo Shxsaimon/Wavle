@@ -30,9 +30,9 @@ class YouTubeUrlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "links.csv"
             with path.open("w", encoding="utf-8", newline="") as file:
-                writer = csv.DictWriter(file, fieldnames=["Link Direto YouTube"])
+                writer = csv.DictWriter(file, fieldnames=["Link YouTube"])
                 writer.writeheader()
-                writer.writerow({"Link Direto YouTube": "https://youtu.be/example"})
+                writer.writerow({"Link YouTube": "https://youtu.be/example"})
 
             urls, invalid_rows = read_csv_urls(path)
 

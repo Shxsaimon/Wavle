@@ -4,7 +4,7 @@ APP_NAME = "Wavle"
 
 ELEVATED_TOOL_INSTALL_ARGUMENT = "--install-tool-files"
 
-URL_COLUMN = "Link Direto YouTube"
+URL_COLUMN = "Link YouTube"
 
 OUTPUT_TEMPLATE = "%(title)s [%(id)s].%(ext)s"
 
