@@ -150,6 +150,42 @@ class ToolInstallationTests(unittest.TestCase):
                 tools.installed_files_match({"tool.exe": source}, target_dir)
             )
 
+    def test_latest_deno_download_url_builds_and_validates_version(self):
+        class FakeResponse:
+            def __init__(self, payload, url="https://dl.deno.land/release-latest.txt"):
+                self._data = payload
+                self._offset = 0
+                self._url = url
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def geturl(self):
+                return self._url
+
+            def read(self, size=-1):
+                if size < 0:
+                    chunk = self._data[self._offset:]
+                    self._offset = len(self._data)
+                    return chunk
+                chunk = self._data[self._offset:self._offset + size]
+                self._offset += len(chunk)
+                return chunk
+
+        with patch("urllib.request.urlopen", return_value=FakeResponse(b"v2.1.4\n")):
+            url = tools.latest_deno_download_url()
+        self.assertEqual(
+            url,
+            "https://dl.deno.land/release/v2.1.4/deno-x86_64-pc-windows-msvc.zip",
+        )
+
+        with patch("urllib.request.urlopen", return_value=FakeResponse(b"v2.1.4/bad\n")):
+            with self.assertRaises(OSError):
+                tools.latest_deno_download_url()
+
 
 if __name__ == "__main__":
     unittest.main()
